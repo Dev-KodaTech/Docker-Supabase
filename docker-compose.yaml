@@ -1,0 +1,21 @@
+services:
+  supabase-cli:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: supabase-cli
+    volumes:
+      - ./supabase:/app/supabase
+      - supabase-cache:/root/.cache
+      - /var/run/docker.sock:/var/run/docker.sock
+    # REMOVER O BLOCO 'ports:' - O Supabase CLI vai gerenciar as portas
+    network_mode: "host"  # Usar a rede do host para acessar os serviços
+    environment:
+      - SUPABASE_ACCESS_TOKEN=${SUPABASE_ACCESS_TOKEN:-}
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  supabase-cache:
+    driver: local

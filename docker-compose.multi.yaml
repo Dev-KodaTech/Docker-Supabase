@@ -1,0 +1,71 @@
+# Docker Compose para Múltiplos Projetos Supabase
+# 
+# Uso:
+#   docker compose -f docker-compose.multi.yaml up -d
+#   docker compose -f docker-compose.multi.yaml exec supabase-projeto1 bash
+#   docker compose -f docker-compose.multi.yaml exec supabase-projeto2 bash
+
+services:
+  supabase-projeto1:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: supabase-projeto1
+    volumes:
+      # Cada projeto tem seu próprio diretório
+      - ./projeto1:/app/supabase
+      - supabase-cache-1:/root/.cache
+      # Socket do Docker para gerenciar containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    network_mode: "host"
+    environment:
+      - PROJECT_NAME=projeto1
+      - SUPABASE_ACCESS_TOKEN=${SUPABASE_ACCESS_TOKEN:-}
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+  supabase-projeto2:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: supabase-projeto2
+    volumes:
+      # Cada projeto tem seu próprio diretório
+      - ./projeto2:/app/supabase
+      - supabase-cache-2:/root/.cache
+      # Socket do Docker para gerenciar containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    network_mode: "host"
+    environment:
+      - PROJECT_NAME=projeto2
+      - SUPABASE_ACCESS_TOKEN=${SUPABASE_ACCESS_TOKEN:-}
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+  # Adicione mais projetos conforme necessário
+  # supabase-projeto3:
+  #   build:
+  #     context: .
+  #     dockerfile: dockerfile
+  #   container_name: supabase-projeto3
+  #   volumes:
+  #     - ./projeto3:/app/supabase
+  #     - supabase-cache-3:/root/.cache
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   network_mode: "host"
+  #   environment:
+  #     - PROJECT_NAME=projeto3
+  #   stdin_open: true
+  #   tty: true
+  #   restart: unless-stopped
+
+volumes:
+  supabase-cache-1:
+    driver: local
+  supabase-cache-2:
+    driver: local
+  # supabase-cache-3:
+  #   driver: local
+
