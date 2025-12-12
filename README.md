@@ -13,12 +13,12 @@ Este projeto fornece um container Docker com Supabase CLI pré-instalado, permit
 
 ## 📚 Documentos Adicionais
 
-- **[QUICK_START.md](./QUICK_START.md)** - Guia rápido de referência com comandos essenciais
-- **[EXAMPLES.md](./EXAMPLES.md)** - Exemplos práticos (blog, e-commerce, chat, etc.)
-- **[PORTS_CONFIG.md](./PORTS_CONFIG.md)** - Guia completo de configuração de portas
-- **[CHANGELOG.md](./CHANGELOG.md)** - Histórico de mudanças e funcionalidades
-- **[docker-compose.multi.yaml](./docker-compose.multi.yaml)** - Configuração para múltiplos projetos
-- **[manage-projects.sh](./manage-projects.sh)** - Script helper para gerenciar projetos
+- **[QUICK_START.md](./doc/QUICK_START.md)** - Guia rápido de referência com comandos essenciais
+- **[EXAMPLES.md](./doc/EXAMPLES.md)** - Exemplos práticos (blog, e-commerce, chat, etc.)
+- **[PORTS_CONFIG.md](./doc/PORTS_CONFIG.md)** - Guia completo de configuração de portas
+- **[CHANGELOG.md](./doc/CHANGELOG.md)** - Histórico de mudanças e funcionalidades
+- **[docker-compose.multi.yaml](./doc/docker-compose.multi.yaml)** - Configuração para múltiplos projetos
+- **[manage-projects.sh](./script/manage-projects.sh)** - Script helper para gerenciar projetos
 
 ## 🚀 Início Rápido
 
